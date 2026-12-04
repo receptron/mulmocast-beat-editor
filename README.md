@@ -24,7 +24,7 @@ A controlled component with no backend, no persistence and no AI â€” just data â
 yarn add @mulmocast/beat-editor @mulmocast/deck vue
 ```
 
-`vue ^3.5` and `@mulmocast/deck ^2.0.0` are peer dependencies. 2.x is the only line this package is developed and tested against.
+`vue ^3.5` and `@mulmocast/deck ^3.0.0` are peer dependencies. 3.x is the only line this package is developed and tested against.
 
 ## Usage
 ### Edit a MulmoScript's beats
