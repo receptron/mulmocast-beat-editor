@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Requires `@mulmocast/deck` 3.** The peer range moves from `^2.1.0` to `^3.0.0`, and the dev
+  dependency on `mulmocast` moves to `^2.25.0`, the first release built on deck 3. Slides take
+  deck 3's default look (larger body text, centred card rows, a timeline axis with checked dots).
+  A host still on deck 2 has to upgrade both packages together.
+- `src/fragment-classes.css` is regenerated from deck 3, so `style.css` carries the utilities
+  deck 3 emits and drops the ones only deck 2 did.
+
 ## 1.1.1 — 2026-08-25
 
 ### Fixed

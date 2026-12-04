@@ -55,12 +55,12 @@
     "node": ">=22.0.0"
   },
   "peerDependencies": {
-    "@mulmocast/deck": "^2.1.0",
+    "@mulmocast/deck": "^3.0.0",
     "vue": "^3.5.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@mulmocast/deck": "^2.1.0",
+    "@mulmocast/deck": "^3.0.0",
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/vite": "^4.3.5",
     "@types/jsdom": "^30.0.0",
@@ -75,7 +75,7 @@
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "knip": "^6.51.1",
-    "mulmocast": "^2.24.0",
+    "mulmocast": "^2.25.0",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
