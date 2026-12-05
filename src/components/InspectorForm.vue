@@ -314,7 +314,7 @@ const tableCellText = (cell: unknown): string => {
 </script>
 
 <template>
-  <div class="space-y-5 p-4 text-xs">
+  <div class="space-y-5 p-4 text-xs text-stone-900">
     <header class="flex items-center justify-between border-b border-stone-200 pb-3">
       <h2 class="text-sm font-semibold tracking-wide text-stone-700">Inspector</h2>
       <select

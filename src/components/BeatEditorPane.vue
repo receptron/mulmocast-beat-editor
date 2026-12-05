@@ -32,7 +32,7 @@ watch(type, () => undefined);
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 text-xs">
+  <div class="flex flex-col gap-3 text-xs text-stone-900">
     <div class="flex items-baseline gap-2">
       <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-600">{{ type }}</span>
       <span v-if="available.length > 1" class="ml-auto flex gap-1">

@@ -65,7 +65,7 @@ const move = (index: number, delta: number) => {
     Measured before this: at 600px the editing pane held its 384px and the list was left 216px,
     with 156px of that reaching the preview; at 480px the preview was 36px.
   -->
-  <div class="@container h-full min-h-0">
+  <div class="@container h-full min-h-0 text-stone-900">
     <div class="flex h-full min-h-0 flex-col @3xl:flex-row">
       <component :is="'style'">{{ slideUtilityCss }}</component>
       <!--
