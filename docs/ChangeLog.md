@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.1 — 2026-12-05
+
+### Fixed
+
+- **Form fields stay readable on a host with light page text** (#99). The editor paints its own
+  light surfaces but set no text colour, so a host reset that gives form controls `color: inherit`
+  (Tailwind preflight) handed them the host's text colour — on a dark-themed host, typed values and
+  placeholders nearly vanished. `BeatListEditor`, `BeatEditorPane`, `Inspector` and the inline
+  toolbar now set `text-stone-900` on their roots; labels and beat content that set their own
+  colour are unchanged.
+
 ## 2.0.0 — 2026-12-05
 
 ### Changed
