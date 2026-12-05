@@ -94,7 +94,7 @@ const SWATCH: Record<AccentColor, string> = {
   -->
   <div
     ref="shell"
-    class="fixed z-50 flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-1.5 py-1 text-xs shadow-lg"
+    class="fixed z-50 flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-1.5 py-1 text-xs text-stone-900 shadow-lg"
     :style="{ left: `${x - origin.x}px`, top: `${y - origin.y}px` }"
     role="toolbar"
     aria-label="Format selection"
