@@ -48,7 +48,8 @@
     "test": "tsx --test ./test/**/test_*.ts",
     "knip": "knip",
     "format": "prettier --write '{src,test}/**/*.{ts,vue,css}'",
-    "prepublishOnly": "yarn run build:lib",
+    "check:lib-types": "tsx scripts/check_lib_types.ts",
+    "prepublishOnly": "yarn run build:lib && yarn run check:lib-types",
     "build:css": "tsx scripts/collect_fragment_classes.ts && tailwindcss -i src/lib.css -o dist/lib/style.css --minify"
   },
   "engines": {

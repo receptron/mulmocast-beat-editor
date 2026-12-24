@@ -31,6 +31,9 @@ jobs:
       - run: yarn run lint
       - run: yarn run build
       - run: yarn run test
+      - name: The library's public types import only what a consumer installs
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24.x'
+        run: yarn run build:lib && yarn run check:lib-types
       # src/fragment-classes.css is generated from the class names @mulmocast/deck and mulmocast
       # emit, and it is committed so a consumer build does not need the generator. Nothing noticed
       # when it fell behind a mulmocast upgrade — 30 tokens stale, and no gate could see it.
