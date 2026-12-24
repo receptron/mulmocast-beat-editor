@@ -2,6 +2,13 @@
 
 ## 2.0.2 — 2026-12-24
 
+### Fixed
+
+- **`BeatType` is a real type again for a consumer** (#105). The published declarations imported
+  `mulmocast/browser`, so for a consumer without `mulmocast` installed `BeatType` was `any`, and
+  type checking failed without `skipLibCheck`. Code that passed an unknown beat type where a
+  `BeatType` is expected now gets a type error.
+
 ### Changed
 
 - **DOMPurify 3.5.2.** The library bundles its sanitizer, so a host only gets a DOMPurify fix

@@ -41,13 +41,14 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "build:lib": "BUILD_TARGET=lib vue-tsc -b && BUILD_TARGET=lib vite build && yarn run build:css",
+    "build:lib": "BUILD_TARGET=lib vue-tsc -b && BUILD_TARGET=lib vite build && yarn run build:css && yarn run check:lib-types",
     "preview": "vite preview",
     "typecheck": "vue-tsc -b",
     "lint": "eslint src test --max-warnings 64",
     "test": "tsx --test ./test/**/test_*.ts",
     "knip": "knip",
     "format": "prettier --write '{src,test}/**/*.{ts,vue,css}'",
+    "check:lib-types": "tsx scripts/check_lib_types.ts",
     "prepublishOnly": "yarn run build:lib",
     "build:css": "tsx scripts/collect_fragment_classes.ts && tailwindcss -i src/lib.css -o dist/lib/style.css --minify"
   },

@@ -10,7 +10,9 @@ import { supportedBeatTypes } from "mulmocast/browser";
  */
 export type EditableBeat = Record<string, unknown>;
 
-export type BeatType = (typeof supportedBeatTypes)[number];
+// Written out, not derived: the published declarations must not import mulmocast, which a consumer
+// does not install. NEW_BEAT and BEAT_TYPES below stop compiling when this and mulmocast differ.
+export type BeatType = "textSlide" | "markdown" | "chart" | "mermaid" | "image" | "movie" | "slide" | "html_tailwind";
 
 /** A plain object — not an array, not null. Every nested read below goes through it. */
 export const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
@@ -31,7 +33,7 @@ const NEW_BEAT: Record<BeatType, () => Record<string, unknown>> = {
   movie: () => ({ type: "movie", source: { kind: "url", url: "" } }),
   slide: () => ({ type: "slide", slide: { layout: "title", title: "Title", subtitle: "Subtitle" } }),
   html_tailwind: () => ({ type: "html_tailwind", html: '<div class="p-4">Author markup</div>' }),
-};
+} satisfies Record<(typeof supportedBeatTypes)[number], unknown>;
 
 export const makeBeat = (type: BeatType): EditableBeat => ({ text: "", image: NEW_BEAT[type]() });
 
