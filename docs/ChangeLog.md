@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.2 — 2026-12-24
+
+### Changed
+
+- **DOMPurify 3.5.2.** The library bundles its sanitizer, so a host only gets a DOMPurify fix
+  with a new release of this package. The beat editor uses DOMPurify's defaults, and its own
+  behaviour does not change.
+
 ## 2.0.1 — 2026-12-05
 
 ### Fixed
