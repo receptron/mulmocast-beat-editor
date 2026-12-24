@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +11,15 @@ import packageJson from "../package.json" with { type: "json" };
  * declaration that needs anything else fails here instead of at a consumer.
  */
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+const ancestorsOf = (path: string): string[] => (dirname(path) === path ? [] : [dirname(path), ...ancestorsOf(dirname(path))]);
+
+const assertIsolated = (stage: string): void => {
+  const leak = ancestorsOf(stage)
+    .map((ancestor) => join(ancestor, "node_modules"))
+    .find((modules) => existsSync(modules));
+  if (leak) throw new Error(`${leak} is visible from the staged consumer; point TMPDIR outside it`);
+};
 
 const stageConsumer = (stage: string): string => {
   const modules = join(stage, "node_modules");
@@ -36,12 +45,15 @@ const options: ts.CompilerOptions = {
   types: [],
 };
 
-const stage = mkdtempSync(join(tmpdir(), "beat-editor-consumer-"));
+const stage = realpathSync(mkdtempSync(join(tmpdir(), "beat-editor-consumer-")));
+// TypeScript also looks up type references from the current directory, which is this repository.
+const host: ts.CompilerHost = { ...ts.createCompilerHost(options), getCurrentDirectory: () => stage };
 try {
-  const program = ts.createProgram([stageConsumer(stage)], options);
+  assertIsolated(stage);
+  const program = ts.createProgram([stageConsumer(stage)], options, host);
   const problems = ts.getPreEmitDiagnostics(program);
   if (problems.length > 0) {
-    console.error(ts.formatDiagnosticsWithColorAndContext(problems, ts.createCompilerHost(options)));
+    console.error(ts.formatDiagnosticsWithColorAndContext(problems, host));
     console.error("A consumer of the built library gets the type errors above.");
     process.exitCode = 1;
   } else {
