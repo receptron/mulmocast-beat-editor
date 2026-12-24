@@ -5,8 +5,8 @@
 ### Fixed
 
 - **`BeatType` is a real type again for a consumer** (#105). The published declarations imported
-  `mulmocast/browser`, which a consumer does not install, so `BeatType` was `any`, and type
-  checking failed without `skipLibCheck`. Code that passed an unknown beat type where a
+  `mulmocast/browser`, so for a consumer without `mulmocast` installed `BeatType` was `any`, and
+  type checking failed without `skipLibCheck`. Code that passed an unknown beat type where a
   `BeatType` is expected now gets a type error.
 
 ### Changed
