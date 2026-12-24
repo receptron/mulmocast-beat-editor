@@ -1,22 +1,28 @@
+import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import packageJson from "../package.json" with { type: "json" };
 
 /**
- * Type-check lib_consumer.ts against the built library the way a strict consumer does: packages
- * that are only devDependencies here are hidden, because installing the library does not bring them.
+ * Type-check lib_consumer.ts against the built library in a staged consumer project. The stage
+ * holds only what the package publishes and links to its declared dependencies and peers, so a
+ * declaration that needs anything else fails here instead of at a consumer.
  */
-const here = dirname(fileURLToPath(import.meta.url));
-const nodeModules = ts.sys.resolvePath(join(here, "../node_modules")).replaceAll("\\", "/");
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-const installed = new Set([...Object.keys(packageJson.dependencies), ...Object.keys(packageJson.peerDependencies)]);
-const hiddenDirs = Object.keys(packageJson.devDependencies)
-  .filter((name) => !installed.has(name) && name !== "typescript")
-  .map((name) => `${nodeModules}/${name}`);
-const isHidden = (path: string): boolean => {
-  const normalized = path.replaceAll("\\", "/");
-  return hiddenDirs.some((dir) => normalized === dir || normalized.startsWith(`${dir}/`));
+const stageConsumer = (stage: string): string => {
+  const modules = join(stage, "node_modules");
+  const library = join(modules, packageJson.name);
+  ["package.json", ...packageJson.files].forEach((file) => cpSync(join(root, file), join(library, file), { recursive: true }));
+  Object.keys({ ...packageJson.dependencies, ...packageJson.peerDependencies }).forEach((name) => {
+    mkdirSync(dirname(join(modules, name)), { recursive: true });
+    symlinkSync(join(root, "node_modules", name), join(modules, name), "junction");
+  });
+  const consumer = join(stage, "lib_consumer.ts");
+  cpSync(join(root, "scripts/lib_consumer.ts"), consumer);
+  return consumer;
 };
 
 const options: ts.CompilerOptions = {
@@ -29,17 +35,18 @@ const options: ts.CompilerOptions = {
   lib: ["lib.es2023.d.ts", "lib.dom.d.ts", "lib.dom.iterable.d.ts"],
   types: [],
 };
-const host = ts.createCompilerHost(options);
-const { fileExists, readFile, directoryExists } = host;
-host.fileExists = (path) => !isHidden(path) && fileExists(path);
-host.readFile = (path) => (isHidden(path) ? undefined : readFile(path));
-host.directoryExists = (path) => !isHidden(path) && (directoryExists?.(path) ?? true);
 
-const program = ts.createProgram([join(here, "lib_consumer.ts")], options, host);
-const problems = ts.getPreEmitDiagnostics(program);
-if (problems.length > 0) {
-  console.error(ts.formatDiagnosticsWithColorAndContext(problems, host));
-  console.error("A consumer of the built library gets the type errors above.");
-  process.exit(1);
+const stage = mkdtempSync(join(tmpdir(), "beat-editor-consumer-"));
+try {
+  const program = ts.createProgram([stageConsumer(stage)], options);
+  const problems = ts.getPreEmitDiagnostics(program);
+  if (problems.length > 0) {
+    console.error(ts.formatDiagnosticsWithColorAndContext(problems, ts.createCompilerHost(options)));
+    console.error("A consumer of the built library gets the type errors above.");
+    process.exitCode = 1;
+  } else {
+    console.log("The built library type-checks for a strict consumer (bundler resolution).");
+  }
+} finally {
+  rmSync(stage, { recursive: true, force: true });
 }
-console.log("The built library type-checks for a strict consumer.");
