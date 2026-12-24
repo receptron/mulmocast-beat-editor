@@ -5,8 +5,10 @@
 ### Changed
 
 - **DOMPurify 3.5.2.** The library bundles its sanitizer, so a host only gets a DOMPurify fix
-  with a new release of this package. The beat editor uses DOMPurify's defaults, and its own
-  behaviour does not change.
+  with a new release of this package. The editor still uses DOMPurify's default
+  configuration.
+- The bundled `mulmocast` and Markdown parser (marked) move to their current releases. Markdown
+  edge cases can render differently: `#` followed by a non-breaking space is no longer a heading.
 
 ## 2.0.1 — 2026-12-05
 
